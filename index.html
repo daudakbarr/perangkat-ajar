@@ -21,9 +21,10 @@ h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.25rem;margin:20px 0 8px}h3{fon
 input,select,textarea,button.b{font:inherit;font-size:1rem;padding:.6rem .8rem;border:1px solid var(--ln);border-radius:.8rem;background:var(--sf);color:var(--tx);min-height:2.9rem}
 textarea{width:100%;min-height:6rem}
 button.b{background:var(--pr);color:var(--pt);border:0;font-weight:600;cursor:pointer}button.g{background:none;color:var(--pr);border:1px solid var(--pr)}button.d{background:none;color:var(--wr);border:1px solid var(--wr)}
-.st{display:flex;gap:.4rem}.st button{flex:1;min-height:2.9rem;border:1px solid var(--ln);background:var(--sf);color:var(--mu);border-radius:.8rem;font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+.st{display:flex;gap:.35rem}.st button{flex:1;min-height:2.25rem;border:1px solid var(--ln);background:var(--sf);color:var(--mu);border-radius:.6rem;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
 .st button.on[data-s=H]{background:var(--ok);color:#fff;border-color:var(--ok)}.st button.on[data-s=I],.st button.on[data-s=S]{background:var(--ac);color:#3B2600;border-color:var(--ac)}.st button.on[data-s=A]{background:var(--wr);color:#fff;border-color:var(--wr)}
-.sr{display:grid;grid-template-columns:1fr minmax(12rem,18rem);gap:.6rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--ln)}
+.sr{display:grid;grid-template-columns:1fr minmax(11rem,15rem);gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--ln);font-size:.92rem}
+.sr:last-child{border-bottom:0}
 .nl{display:grid;gap:.45rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--ln);font-size:.92rem}
 .nl-t{grid-template-columns:minmax(140px,1.8fr) repeat(5,minmax(46px,68px)) 56px}
 .nl-u{grid-template-columns:minmax(140px,2fr) repeat(3,minmax(56px,88px)) 60px}
@@ -64,7 +65,7 @@ button.b{background:var(--pr);color:var(--pt);border:0;font-weight:600;cursor:po
 @media(max-width:1024px){.wg{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
 @media(max-width:767px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chip{display:inline-block;border-radius:99px;padding:.1rem .7rem;font-size:.8rem;font-weight:600}.mat{background:#DBEAFE;color:#1E3A8A}.kim{background:#CCFBEF;color:#064E3B}
-.av{display:inline-flex;width:2.1rem;height:2.1rem;border-radius:50%;background:#DBEAFE;color:#1E3A8A;font-style:normal;font-weight:700;font-size:.78rem;align-items:center;justify-content:center;margin-right:.5rem;flex:none}.nm{display:flex;align-items:center;min-width:0}
+.av{display:inline-flex;width:1.85rem;height:1.85rem;border-radius:50%;background:#DBEAFE;color:#1E3A8A;font-style:normal;font-weight:700;font-size:.72rem;align-items:center;justify-content:center;margin-right:.5rem;flex:none}.nm{display:flex;align-items:center;min-width:0}
 table.rk{border-collapse:collapse;width:100%}.rk th,.rk td{border:1px solid #94A3B8;padding:.25rem .35rem;text-align:center;font-size:.8rem}.rk th{background:#DBEAFE;color:#1E3A8A}.rk td.l{text-align:left;white-space:nowrap}.cA{background:#FEE2E2;color:#991B1B}.cS,.cI{background:#FEF3C7}
 .kop{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.6rem}.kop .kr{text-align:right}
 .ttd{display:flex;justify-content:space-around;margin-top:1.5rem;text-align:center}
@@ -205,7 +206,7 @@ Beranda:function(){
     +'<div class="g2" style="margin-top:1rem"><div class="card"><h3>Progres Materi</h3>'+progHtml+'</div><div class="card"><h3>Jurnal Terakhir</h3>'+jurHtml+'</div></div>';
 },
 Absensi:function(){pick();if(!db.kelas.length)return nokelas();var sel='<div class="row"><select onchange="ctx.mapel=this.value;pick();draw()">'+mopt(ctx.mapel)+'</select>'+(ctx.kelas?'<select onchange="ctx.kelas=this.value;draw()">'+kmopt(ctx.mapel,ctx.kelas)+'</select>':'')+'<input type="date" value="'+ctx.tgl+'" onchange="ctx.tgl=this.value;draw()"></div>';if(!ctx.kelas)return'<h1>Absensi</h1>'+sel+nokelasMapel(ctx.mapel);var key=ctx.tgl+'|'+ctx.kelas+'|'+ctx.mapel,cur=db.absen[key]||{},L=sis(ctx.kelas);
-return'<h1>Absensi</h1>'+sel+'<p class="mu">Semua siswa otomatis Hadir. Ubah yang tidak hadir saja (H hadir, I izin, S sakit, A alpa).</p>'+(L.length?L.map(function(s,i){var st=cur[s.id]||'H';return'<div class="sr"><div class="nm">'+av(s.nama)+(i+1)+'. '+esc(s.nama)+'</div><div class="st">'+['H','I','S','A'].map(function(c){return'<button data-s="'+c+'" class="'+(st==c?'on':'')+'" onclick="setA(\''+s.id+'\',\''+c+'\')">'+c+'</button>'}).join('')+'</div></div>'}).join('')+'<br><button class="b" onclick="saveA()">Simpan absen</button> <span class="mu">'+(db.absen[key]?'Sudah tersimpan untuk tanggal ini':'')+'</span>':'<div class="card mu">Kelas ini belum punya siswa.</div>')},
+return'<h1>Absensi</h1>'+sel+'<p class="mu">Semua siswa otomatis Hadir. Ubah yang tidak hadir saja (H hadir, I izin, S sakit, A alpa).</p>'+(L.length?'<div class="card">'+L.map(function(s,i){var st=cur[s.id]||'H';return'<div class="sr"><div class="nm">'+av(s.nama)+(i+1)+'. '+esc(s.nama)+'</div><div class="st">'+['H','I','S','A'].map(function(c){return'<button data-s="'+c+'" class="'+(st==c?'on':'')+'" onclick="setA(\''+s.id+'\',\''+c+'\')">'+c+'</button>'}).join('')+'</div></div>'}).join('')+'</div><button class="b" onclick="saveA()">Simpan absen</button> <span class="mu">'+(db.absen[key]?'Sudah tersimpan untuk tanggal ini':'')+'</span>':'<div class="card mu">Kelas ini belum punya siswa.</div>')},
 Nilai:function(){pick();if(!db.kelas.length)return nokelas();ctx.nt=ctx.nt||'tugas';var tabs=[['tugas','Tugas'],['uh','Ulangan Harian'],['ujian','PTS & PAS']];
 var sel='<div class="row"><select onchange="ctx.mapel=this.value;pick();draw()">'+mopt(ctx.mapel)+'</select>'+(ctx.kelas?'<select onchange="ctx.kelas=this.value;draw()">'+kmopt(ctx.mapel,ctx.kelas)+'</select>':'')+'</div>';
 if(!ctx.kelas)return'<h1>Nilai</h1><div class="pills">'+tabs.map(function(t){return'<button class="'+(t[0]==ctx.nt?'on':'')+'" onclick="ctx.nt=\''+t[0]+'\';draw()">'+t[1]+'</button>'}).join('')+'</div>'+sel+nokelasMapel(ctx.mapel);
