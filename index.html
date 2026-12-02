@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agenda Digital</title>
+<title>Agenda Digital Daud Akbar</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#F4F7FB;--sf:#FFFFFF;--tx:#0F172A;--mu:#64748B;--ln:#E2E8F0;--pr:#2563EB;--pr2:#1E40AF;--pt:#fff;--ac:#F59E0B;--ok:#10B981;--wr:#EF4444;--r:16px}
@@ -222,7 +222,7 @@ Beranda:function(){
     var key=td+'|'+x.kelas+'|'+x.mapel,rec=db.absen[key],L=sis(x.kelas),hadir=0;
     if(rec){for(var id in rec){if(rec[id]=='H')hadir++}}
     var badge=rec?'<span class="st-badge st-ok">Sudah diabsen · '+hadir+'/'+(Object.keys(rec).length||L.length)+' Hadir</span>':'<span class="st-badge st-wait">Belum diabsen</span>';
-    return'<div class="card row"><div style="flex:2"><b>'+esc(kn(x.kelas))+'</b> '+chip(x.mapel)+'<div class="mu">'+esc(x.mulai)+'–'+esc(x.selesai)+'</div>'+badge+'</div><div style="display:flex;gap:.4rem;flex:0"><button class="b '+(rec?'g':'')+'" onclick="go(\'Absensi\',{am:\''+esc(x.mapel)+'\',ak:\''+esc(x.kelas)+'\',at:\''+td+'\'})">'+(rec?'Lihat absen':'Mulai absen')+'</button><button class="b g" onclick="go(\'Jurnal\',{mapel:\''+esc(x.mapel)+'\',kelas:\''+esc(x.kelas)+'\',jdate:\''+td+'\'})">Jurnal</button></div></div>';
+    return'<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap"><div style="min-width:150px;flex:1"><b>'+esc(kn(x.kelas))+'</b> '+chip(x.mapel)+'<div class="mu">'+esc(x.mulai)+'–'+esc(x.selesai)+'</div>'+badge+'</div><div style="display:flex;gap:.45rem;flex-wrap:wrap;flex:none"><button class="b '+(rec?'g':'')+'" style="white-space:nowrap" onclick="go(\'Absensi\',{am:\''+esc(x.mapel)+'\',ak:\''+esc(x.kelas)+'\',at:\''+td+'\'})">'+(rec?'Lihat absen':'Mulai absen')+'</button><button class="b g" style="white-space:nowrap" onclick="go(\'Jurnal\',{mapel:\''+esc(x.mapel)+'\',kelas:\''+esc(x.kelas)+'\',jdate:\''+td+'\'})">Jurnal</button></div></div>';
   }).join(''):'<div class="card mu">Tidak ada jadwal hari ini. Tambahkan di menu Jadwal.</div>';
   var lastJ=db.jurnal.slice(-3).reverse();
   var jurHtml=lastJ.length?lastJ.map(function(x){
