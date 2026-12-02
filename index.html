@@ -4,18 +4,19 @@
 <title>Buku Kelas Pak Daud</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--bg:#F3F7FF;--sf:#fff;--tx:#14213D;--mu:#475569;--ln:#D7E3FA;--pr:#1D4ED8;--pt:#fff;--ac:#F59E0B;--ok:#16A34A;--wr:#DC2626;--r:14px}
-html{font-size:clamp(16px,1.2vw,20px)}
+:root{color-scheme:light;--bg:#F4F7FB;--sf:#FFFFFF;--tx:#0F172A;--mu:#64748B;--ln:#E2E8F0;--pr:#2563EB;--pr2:#1E40AF;--pt:#fff;--ac:#F59E0B;--ok:#10B981;--wr:#EF4444;--r:16px}
+html{font-size:clamp(16px,1.15vw,19px)}
 html,body{height:100%;margin:0}
-body{font:1rem/1.5 "Segoe UI",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
-nav{position:fixed;z-index:5;background:#1D4ED8;border:0;display:flex}
-nav button{background:none;border:0;color:#DBEAFE;font:inherit;font-size:.85rem;padding:10px 4px;cursor:pointer;flex:1;border-radius:10px}
-nav button.on{color:#1D4ED8;background:#fff;font-weight:600}
+body{font:1rem/1.55 "Inter","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+nav{position:fixed;z-index:5;background:linear-gradient(180deg,#1E3A8A 0%,#1D4ED8 100%);border:0;display:flex;box-shadow:2px 0 18px rgba(15,23,42,.08)}
+nav button{background:none;border:0;color:rgba(255,255,255,.78);font:inherit;font-size:.85rem;padding:10px 4px;cursor:pointer;flex:1;border-radius:12px;transition:all .18s ease}
+nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+nav button.on{color:#1E3A8A;background:#fff;font-weight:700;box-shadow:0 4px 12px rgba(15,23,42,.12)}
 main{padding:16px;max-width:none}
 @media(max-width:767px){nav{bottom:0;left:0;right:0;overflow-x:auto;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0))}nav button{font-size:.75rem;min-width:4.4rem}main{padding-bottom:6rem}}
 @media(min-width:768px){nav{top:0;bottom:0;left:0;width:11rem;flex-direction:column;padding:1rem .7rem;gap:.3rem}nav button{text-align:left;font-size:1rem;padding:.75rem 1rem;border-radius:.8rem;flex:0}main{margin-left:11rem;height:100vh;height:100dvh;overflow-y:auto;padding:1.6rem 2rem}}
 h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.25rem;margin:20px 0 8px}h3{font-size:1.1rem;margin:0 0 .8rem}.mu{color:var(--mu);font-size:.9rem}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:1rem;padding:1rem 1.1rem;margin:.7rem 0;box-shadow:0 1px 3px rgba(29,78,216,.08)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:1.05rem 1.2rem;margin:.75rem 0;box-shadow:0 4px 20px -4px rgba(15,23,42,.05);transition:box-shadow .18s ease}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:7rem}
 input,select,textarea,button.b{font:inherit;font-size:1rem;padding:.6rem .8rem;border:1px solid var(--ln);border-radius:.8rem;background:var(--sf);color:var(--tx);min-height:2.9rem}
 textarea{width:100%;min-height:6rem}
@@ -34,8 +35,24 @@ button.b{background:var(--pr);color:var(--pt);border:0;font-weight:600;cursor:po
 #lock[hidden]{display:none}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.8rem}.g2 .card{margin:0}
 .brand{color:#fff;font-weight:700;font-size:1.2rem;padding:.2rem .6rem 1rem;line-height:1.2}.brand small{display:block;font-weight:400;font-size:.75rem;color:#BFDBFE;margin-top:.2rem}
-.hero{background:#1D4ED8;color:#fff;border-radius:1.2rem;padding:1.2rem 1.4rem}.hero h1{margin:0;color:#fff}.hero .mu{color:#DBEAFE}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.tile{border-radius:1rem;padding:1rem;font-size:.95rem}.tile b{display:block;font-size:2rem}.t1{background:#DBEAFE;color:#1E3A8A}.t2{background:#D1FAE5;color:#064E3B}.t3{background:#FFE4E0;color:#7F1D1D}
+.hero{background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 55%,#3B82F6 100%);color:#fff;border-radius:1.25rem;padding:1.35rem 1.5rem;box-shadow:0 12px 28px -8px rgba(37,99,235,.35);position:relative;overflow:hidden}
+.hero h1{margin:0 0 .25rem;color:#fff;font-size:1.65rem;letter-spacing:-.02em}.hero .mu{color:#DBEAFE;font-size:.92rem}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#fff;padding:.2rem .75rem;border-radius:99px;font-size:.78rem;font-weight:600;margin-bottom:.55rem}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.9rem 0}
+.qa button{display:flex;align-items:center;gap:.55rem;background:var(--sf);border:1px solid var(--ln);border-radius:.95rem;padding:.75rem .9rem;font:inherit;font-size:.9rem;font-weight:600;color:var(--tx);cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.04);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;text-align:left}
+.qa button:hover{transform:translateY(-2px);border-color:var(--pr);box-shadow:0 6px 16px rgba(37,99,235,.1)}
+.qa svg{width:1.2rem;height:1.2rem;color:var(--pr);flex:none}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.tile{border-radius:1rem;padding:1rem 1.1rem;font-size:.9rem;border:1px solid transparent;display:flex;flex-direction:column;gap:.2rem}
+.tile-top{display:flex;align-items:center;justify-content:space-between;opacity:.85}
+.tile-top svg{width:1.25rem;height:1.25rem}
+.tile b{display:block;font-size:1.9rem;line-height:1.15;letter-spacing:-.02em}
+.t1{background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A}.t2{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}.t3{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+.pb{height:7px;background:#E2E8F0;border-radius:99px;overflow:hidden;margin-top:.35rem}
+.pb>span{display:block;height:100%;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:99px;transition:width .3s ease}
+.st-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .6rem;border-radius:99px;font-size:.75rem;font-weight:600;margin-top:.35rem}
+.st-ok{background:#DCFCE7;color:#166534}.st-wait{background:#FEF3C7;color:#92400E}
+@media(max-width:767px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chip{display:inline-block;border-radius:99px;padding:.1rem .7rem;font-size:.8rem;font-weight:600}.mat{background:#DBEAFE;color:#1E3A8A}.kim{background:#CCFBEF;color:#064E3B}
 .av{display:inline-flex;width:2.1rem;height:2.1rem;border-radius:50%;background:#DBEAFE;color:#1E3A8A;font-style:normal;font-weight:700;font-size:.78rem;align-items:center;justify-content:center;margin-right:.5rem;flex:none}.nm{display:flex;align-items:center;min-width:0}
 table.rk{border-collapse:collapse;width:100%}.rk th,.rk td{border:1px solid #94A3B8;padding:.25rem .35rem;text-align:center;font-size:.8rem}.rk th{background:#DBEAFE;color:#1E3A8A}.rk td.l{text-align:left;white-space:nowrap}.cA{background:#FEE2E2;color:#991B1B}.cS,.cI{background:#FEF3C7}
@@ -131,9 +148,48 @@ return kop('Daftar nilai siswa')+'<table class="rk"><tr><th>No</th><th>Nama</th>
 function rkJurnal(){var r=jRange(),mp=ctx.jm||'';var L=db.jurnal.filter(function(j){return j.tgl>=r.s&&j.tgl<=r.e&&(!mp||j.mapel==mp)}).sort(function(a,b){return a.tgl.localeCompare(b.tgl)});if(!L.length)return'<p class="mu">Belum ada jurnal pada rentang '+fmtId(r.sd)+' – '+fmtId(r.ed)+'.</p>';return kop('Rekap jurnal mengajar')+'<table class="rk"><tr><th style="width:34px">No</th><th style="width:130px">Hari / Tanggal</th><th style="width:80px">Kelas</th><th style="width:90px">Mapel</th><th style="width:24%">Materi / Bab</th><th>Kegiatan &amp; Kendala</th></tr>'+L.map(function(j,i){var hr=HARI[new Date(j.tgl+'T00:00:00').getDay()];return'<tr><td>'+(i+1)+'</td><td class="l">'+hr+', '+esc(j.tgl)+'</td><td>'+esc(kn(j.kelas))+'</td><td>'+esc(j.mapel)+'</td><td class="l" style="white-space:normal">'+esc(j.bab)+'</td><td class="l" style="white-space:normal">'+esc(j.cat||'-')+'</td></tr>'}).join('')+'</table><p>Total pertemuan: <b>'+L.length+'</b></p>'+ttd()}
 function prn(){var e=document.getElementById('pg');if(!e){e=document.createElement('style');e.id='pg';document.head.appendChild(e)}e.textContent='@page{size:A4 '+(ctx.rm=='jurnal'?'portrait':'landscape')+';margin:12mm}';window.print()}
 var V={
-Beranda:function(){var d=new Date(),h=HARI[d.getDay()],j=db.jadwal.filter(function(x){return x.hari==h}).sort(function(a,b){return a.mulai.localeCompare(b.mulai)});
-var al=0;db.kelas.forEach(function(k){sis(k.id).forEach(function(s){if(hitung(s.id).A>=3)al++})});
-return'<div class="hero"><h1>Selamat mengajar, Pak Daud</h1><div class="mu">'+h+', '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' · TA '+esc(db.set.ta)+' '+esc(db.set.smt)+'</div></div><h2>Jadwal hari ini</h2><div class="g2">'+(j.length?j.map(function(x){return'<div class="card row"><div style="flex:2"><b>'+esc(kn(x.kelas))+'</b> '+chip(x.mapel)+'<div class="mu">'+esc(x.mulai)+'–'+esc(x.selesai)+'</div></div><button class="b" onclick="go(\'Absensi\',{kelas:\''+esc(x.kelas)+'\',mapel:\''+esc(x.mapel)+'\',tgl:\''+today()+'\'})">Mulai absen</button></div>'}).join(''):'<div class="card mu">Tidak ada jadwal hari ini. Tambahkan di menu Jadwal.</div>')+'</div><h2>Ringkasan</h2><div class="g3"><div class="tile t1"><b>'+db.kelas.length+'</b>Kelas</div><div class="tile t2"><b>'+db.siswa.filter(function(s){return s.aktif!==false}).length+'</b>Siswa aktif</div><div class="tile '+(al?'t3':'t2')+'"><b>'+al+'</b>Alpa 3 kali atau lebih</div></div>'},
+Beranda:function(){
+  var d=new Date(),hr=d.getHours(),sapa=hr<11?'Selamat pagi':hr<15?'Selamat siang':hr<18?'Selamat sore':'Selamat malam',h=HARI[d.getDay()],td=today();
+  var j=db.jadwal.filter(function(x){return x.hari==h}).sort(function(a,b){return a.mulai.localeCompare(b.mulai)});
+  var al=0,aktif=db.siswa.filter(function(s){return s.aktif!==false}).length;
+  db.kelas.forEach(function(k){sis(k.id).forEach(function(s){if(hitung(s.id).A>=3)al++})});
+  var tdH=0,tdT=0;
+  for(var k in db.absen){if(k.split('|')[0]==td){var rec=db.absen[k]||{};for(var sid in rec){tdT++;if(rec[sid]=='H')tdH++}}}
+  var tdPct=tdT?Math.round(tdH/tdT*100):0;
+  var ic={
+    cls:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    usr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    alrt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    jur:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    nil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    rek:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
+  };
+  var jadwalHtml=j.length?j.map(function(x){
+    var key=td+'|'+x.kelas+'|'+x.mapel,rec=db.absen[key],L=sis(x.kelas),hadir=0;
+    if(rec){for(var id in rec){if(rec[id]=='H')hadir++}}
+    var badge=rec?'<span class="st-badge st-ok">Sudah diabsen · '+hadir+'/'+(Object.keys(rec).length||L.length)+' Hadir</span>':'<span class="st-badge st-wait">Belum diabsen</span>';
+    return'<div class="card row"><div style="flex:2"><b>'+esc(kn(x.kelas))+'</b> '+chip(x.mapel)+'<div class="mu">'+esc(x.mulai)+'–'+esc(x.selesai)+'</div>'+badge+'</div><button class="b '+(rec?'g':'')+'" onclick="go(\'Absensi\',{kelas:\''+esc(x.kelas)+'\',mapel:\''+esc(x.mapel)+'\',tgl:\''+td+'\'})">'+(rec?'Lihat absen':'Mulai absen')+'</button></div>';
+  }).join(''):'<div class="card mu">Tidak ada jadwal hari ini. Tambahkan di menu Jadwal.</div>';
+  var mpList=[['Matematika','X'],['Kimia','X'],['Matematika','XII'],['Kimia','XII']];
+  var progHtml=mpList.map(function(p){
+    var mps=db.materi.filter(function(m){return m.mapel==p[0]&&m.tingkat==p[1]}),ks=db.kelas.filter(function(k){return tingkat(k.id)==p[1]});
+    var tot=mps.length*(ks.length||1),done=0;
+    mps.forEach(function(m){if(ks.length){ks.forEach(function(k){if(m.selesai&&m.selesai[k.id])done++})}else{for(var k in (m.selesai||{})){if(m.selesai[k]){done++;break}}}});
+    var pct=tot?Math.round(done/tot*100):0;
+    return'<div style="margin-bottom:.65rem"><div style="display:flex;justify-content:space-between;font-size:.86rem"><span><b>'+p[0]+'</b> Kelas '+p[1]+'</span><span class="mu">'+done+'/'+tot+' ('+pct+'%)</span></div><div class="pb"><span style="width:'+pct+'%"></span></div></div>';
+  }).join('');
+  var lastJ=db.jurnal.slice(-2).reverse();
+  var jurHtml=lastJ.length?lastJ.map(function(x){
+    return'<div style="padding:.5rem 0;border-bottom:1px solid var(--ln)"><b>'+esc(x.bab)+'</b> <span class="tag">'+esc(kn(x.kelas))+' · '+esc(x.mapel)+'</span><div class="mu">'+esc(x.tgl)+'</div>'+(x.cat?'<div style="font-size:.88rem;margin-top:.2rem">'+esc(x.cat)+'</div>':'')+'</div>';
+  }).join('')+'<br><button class="b g" onclick="go(\'Jurnal\')">Buka Jurnal</button>':'<p class="mu">Belum ada catatan jurnal mengajar.</p><button class="b" onclick="go(\'Jurnal\')">Catat Jurnal Pertama</button>';
+  return'<div class="hero"><div class="hero-badge">TA '+esc(db.set.ta)+' · Semester '+esc(db.set.smt)+'</div><h1>'+sapa+', Pak Daud</h1><div class="mu">'+h+', '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</div></div>'
+    +'<div class="qa"><button onclick="go(\'Jurnal\')">'+ic.jur+'<span>Catat Jurnal</span></button><button onclick="go(\'Nilai\')">'+ic.nil+'<span>Input Nilai</span></button><button onclick="go(\'Rekap\',{rm:\'jurnal\'})">'+ic.rek+'<span>Rekap Jurnal</span></button><button onclick="go(\'Data\')">'+ic.dl+'<span>Unduh Excel</span></button></div>'
+    +'<h2>Jadwal hari ini</h2><div class="g2">'+jadwalHtml+'</div>'
+    +'<h2>Ringkasan</h2><div class="g3"><div class="tile t1"><div class="tile-top"><span>Kelas</span>'+ic.cls+'</div><b>'+db.kelas.length+'</b></div><div class="tile t2"><div class="tile-top"><span>Siswa aktif</span>'+ic.usr+'</div><b>'+aktif+'</b></div><div class="tile '+(al?'t3':'t2')+'"><div class="tile-top"><span>Alpa ≥ 3</span>'+ic.alrt+'</div><b>'+al+'</b></div></div>'
+    +(tdT?'<div class="card" style="margin-top:.8rem"><div style="display:flex;justify-content:space-between;font-size:.9rem"><b>Kehadiran tercatat hari ini</b><span>'+tdH+'/'+tdT+' Hadir ('+tdPct+'%)</span></div><div class="pb"><span style="width:'+tdPct+'%"></span></div></div>':'')
+    +'<div class="g2" style="margin-top:1rem"><div class="card"><h3>Progres Materi</h3>'+progHtml+'</div><div class="card"><h3>Jurnal Terakhir</h3>'+jurHtml+'</div></div>';
+},
 Absensi:function(){pick();if(!ctx.kelas)return nokelas();var key=ctx.tgl+'|'+ctx.kelas+'|'+ctx.mapel,cur=db.absen[key]||{},L=sis(ctx.kelas);
 return'<h1>Absensi</h1><div class="row"><select onchange="ctx.kelas=this.value;draw()">'+kopt(ctx.kelas)+'</select><select onchange="ctx.mapel=this.value;draw()">'+mopt(ctx.mapel)+'</select><input type="date" value="'+ctx.tgl+'" onchange="ctx.tgl=this.value;draw()"></div><p class="mu">Semua siswa otomatis Hadir. Ubah yang tidak hadir saja (H hadir, I izin, S sakit, A alpa).</p>'+(L.length?L.map(function(s,i){var st=cur[s.id]||'H';return'<div class="sr"><div class="nm">'+av(s.nama)+(i+1)+'. '+esc(s.nama)+'</div><div class="st">'+['H','I','S','A'].map(function(c){return'<button data-s="'+c+'" class="'+(st==c?'on':'')+'" onclick="setA(\''+s.id+'\',\''+c+'\')">'+c+'</button>'}).join('')+'</div></div>'}).join('')+'<br><button class="b" onclick="saveA()">Simpan absen</button> <span class="mu">'+(db.absen[key]?'Sudah tersimpan untuk tanggal ini':'')+'</span>':'<div class="card mu">Kelas ini belum punya siswa.</div>')},
 Nilai:function(){pick();if(!ctx.kelas)return nokelas();var L=sis(ctx.kelas),key=ctx.kelas+'|'+ctx.mapel,N=db.nilai[key]||{},kkm=db.set.kkm[ctx.mapel],f=[],rem=0;
