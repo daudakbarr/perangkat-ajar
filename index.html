@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agenda Digital</title>
+<title>OPTITEACH — Optimal Teaching Management | OPTIMATIKA Product Series</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#F4F7FB;--sf:#FFFFFF;--tx:#0F172A;--mu:#64748B;--ln:#E2E8F0;--pr:#2563EB;--pr2:#1E40AF;--pt:#fff;--ac:#F59E0B;--ok:#10B981;--wr:#EF4444;--r:16px}
@@ -171,7 +171,7 @@ function getScroll(){var m=el('#app');return window.innerWidth>=768&&m?m.scrollT
 function setScroll(y){var m=el('#app');if(window.innerWidth>=768&&m)m.scrollTop=y;else window.scrollTo(0,y)}
 function go(x,c){v=x;ctx=c||ctx;draw()}
 function draw(){
-  var i=db.set.id;el('#nav').innerHTML='<div class="brand">'+(i.logo?'<img class="brand-logo" src="'+i.logo+'" alt="Logo">':'')+'<div>Agenda Digital<small>'+esc(i.sek)+'</small></div></div>'+H.map(function(h){return'<button class="'+(h==v?'on':'')+'" onclick="'+(h=='Absensi'?'ctx.am=\'\';ctx.ak=\'\';ctx.at=\'\';':h=='Nilai'?'ctx.nt=\'\';ctx.nm=\'\';ctx.nk=\'\';':'')+'go(\''+h+'\')">'+h+'</button>'}).join('')+'<div class="dev">'+(i.foto?'<img src="'+i.foto+'" alt="Pengembang">':'')+'<span>Dikembangkan oleh '+esc(i.dev)+'</span></div>';
+  var i=db.set.id;el('#nav').innerHTML='<div class="brand">'+(i.logo?'<img class="brand-logo" src="'+i.logo+'" alt="Logo">':'')+'<div>OPTITEACH<small>Optimal Teaching Management · '+esc(i.sek)+'</small></div></div>'+H.map(function(h){return'<button class="'+(h==v?'on':'')+'" onclick="'+(h=='Absensi'?'ctx.am=\'\';ctx.ak=\'\';ctx.at=\'\';':h=='Nilai'?'ctx.nt=\'\';ctx.nm=\'\';ctx.nk=\'\';':'')+'go(\''+h+'\')">'+h+'</button>'}).join('')+'<div class="dev">'+(i.foto?'<img src="'+i.foto+'" alt="Pengembang">':'')+'<span>OPTIMATIKA Product Series · '+esc(i.dev)+'</span></div>';
   el('#app').innerHTML=V[v]();
   setScroll(0);
   stat();
@@ -433,7 +433,7 @@ function aiOffline(q){
     if(!J.length)return'Belum ada catatan jurnal'+(kl?' untuk '+kl.nama:'')+'.';
     return'Jurnal terakhir:\n'+J.map(function(j){return'• '+j.tgl+' · '+kn(j.kelas)+' ('+j.mapel+'): '+j.bab+(j.cat?' — '+j.cat:'')}).join('\n');
   }
-  return'Ringkasan Agenda Digital: '+db.kelas.length+' kelas, '+db.siswa.filter(function(s){return s.aktif!==false}).length+' siswa aktif, '+db.jurnal.length+' catatan jurnal.\n\nCoba tanya: "jadwal hari ini", "siswa alpa", "siapa yang remedial", atau "jurnal terakhir". (Isi Gemini API Key di Pengaturan → Data untuk obrolan AI bebas.)';
+  return'Ringkasan OPTITEACH (Optimal Teaching Management): '+db.kelas.length+' kelas, '+db.siswa.filter(function(s){return s.aktif!==false}).length+' siswa aktif, '+db.jurnal.length+' catatan jurnal.\n\nCoba tanya: "jadwal hari ini", "siswa alpa", "siapa yang remedial", atau "jurnal terakhir". (Isi Gemini API Key di Pengaturan → Data untuk obrolan AI bebas.)';
 }
 function aiContext(){var h=HARI[new Date().getDay()],j=db.jadwal.filter(function(x){return x.hari==h}).map(function(x){return x.mulai+' '+kn(x.kelas)+' '+x.mapel}).join(', ');return'Kamu adalah OptimatikAI, asisten guru pribadi untuk Pak '+db.set.id.guru+' di '+db.set.id.sek+'. Tanggal: '+today()+' ('+h+'). Mapel: Matematika (Kelas XII) & Kimia (Kelas X). Total kelas: '+db.kelas.length+', siswa aktif: '+db.siswa.filter(function(s){return s.aktif!==false}).length+'. Jadwal hari ini: '+(j||'kosong')+'. KKM Matematika: '+db.set.kkm.Matematika+', Kimia: '+db.set.kkm.Kimia+'. Jawab ringkas dan ramah dalam Bahasa Indonesia.'}
 function sendAI(ev){
@@ -460,7 +460,7 @@ function checkLock(){
   lk.hidden=false;
   var p=String(i.guru||'D A').trim().split(/\s+/),ini=((p[0]||'')[0]||'')+((p[1]||'')[0]||'');
   var avh=i.foto?'<img class="lk-av" src="'+i.foto+'" alt="Foto">':'<div class="lk-init">'+esc(ini.toUpperCase()||'DA')+'</div>';
-  lk.innerHTML='<div class="lk-card">'+avh+'<div class="lk-badge">Agenda Digital · '+esc(i.sek)+'</div><h2 style="margin:.1rem 0 .25rem;font-size:1.3rem">'+esc(i.guru)+'</h2><p class="lk-quote">"Mengajar adalah menyalakan pelita pengetahuan—setiap catatan hari ini adalah jejak kebaikan untuk masa depan."</p><input id="lpin" type="password" inputmode="numeric" placeholder="Masukkan PIN" style="width:100%;text-align:center;letter-spacing:.2em;font-weight:700"><br><br><button class="b" id="lbtn" style="width:100%">Buka Agenda Digital</button><div class="mu" style="font-size:.74rem;margin-top:.9rem">Dikembangkan oleh '+esc(i.dev)+'</div></div>';
+  lk.innerHTML='<div class="lk-card">'+avh+'<div class="lk-badge">OPTIMATIKA Product Series · '+esc(i.sek)+'</div><h2 style="margin:.1rem 0 .15rem;font-size:1.35rem">OPTITEACH</h2><div style="font-size:.82rem;font-weight:700;color:#1E3A8A;margin-bottom:.25rem">Optimal Teaching Management · '+esc(i.guru)+'</div><p class="lk-quote">"Mengajar adalah menyalakan pelita pengetahuan—setiap catatan hari ini adalah jejak kebaikan untuk masa depan."</p><input id="lpin" type="password" inputmode="numeric" placeholder="Masukkan PIN" style="width:100%;text-align:center;letter-spacing:.2em;font-weight:700"><br><br><button class="b" id="lbtn" style="width:100%">Buka OPTITEACH</button><div class="mu" style="font-size:.74rem;margin-top:.9rem">Dikembangkan oleh '+esc(i.dev)+'</div></div>';
   var open=function(){if(el('#lpin').value==db.set.pin){lk.hidden=true;draw()}else toast('PIN salah')};
   el('#lbtn').onclick=open;
   el('#lpin').onkeydown=function(e){if(e.key==='Enter')open()};
