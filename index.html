@@ -111,7 +111,7 @@ table.rk{border-collapse:collapse;width:100%}.rk th,.rk td{border:1px solid #94A
 @media(max-width:767px){#aiBtn{bottom:70px;right:12px;padding:.55rem .9rem;font-size:.84rem}#aiBox{bottom:122px;right:12px;max-height:calc(100vh - 140px)}}
 @media print{nav,#sy,.noprint,h1,#toast,#dlg,#aiBtn,#aiBox{display:none!important}html{font-size:9px!important}body{background:#fff;line-height:1.5!important}main{margin:0!important;height:auto!important;overflow:visible!important;padding:0!important}.card{border:0;box-shadow:none;padding:0;margin:0}.sc{overflow:visible!important}.kh{padding-bottom:3px!important;margin-bottom:4px!important;gap:8px!important}.kh-logo{height:68px!important;max-width:78px!important}.k1{font-size:11px!important;line-height:1.3!important}.k2{font-size:14.5px!important;line-height:1.25!important}.k3{font-size:9px!important;line-height:1.3!important}.kop{margin-bottom:4px!important;font-size:8.5px!important;line-height:1.4!important}.rk th,.rk td{padding:1px 2.5px!important;font-size:8px!important;line-height:1.5!important}.ttd{margin-top:6px!important;font-size:8.5px!important;line-height:1.4!important;page-break-inside:avoid}.ttd-sp{height:24px!important}p{margin:3px 0!important;font-size:8.5px!important;line-height:1.5!important}.rk th,.cA,.cS,.cI{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<div id="sy">Tersimpan</div><nav id="nav"></nav><main id="app"></main><div id="lock" hidden></div><div id="toast"></div><div id="dlg" hidden></div>
+<div id="sy" style="cursor:pointer" title="Klik untuk pengaturan sinkronisasi Supabase" onclick="go('Pengaturan',{pt:'Data'})">Tersimpan</div><nav id="nav"></nav><main id="app"></main><div id="lock" hidden></div><div id="toast"></div><div id="dlg" hidden></div>
 <button id="aiBtn" onclick="toggleAI()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 1.8L7.6 20.6 5.8 21.4 5 23.2l-.8-1.8-1.8-.8 1.8-.8L5 18z"/></svg><span>OptimatikAI</span></button>
 <div id="aiBox" hidden><div class="ai-hd"><div><b>OptimatikAI</b><span id="aiMode" class="ai-mode" style="cursor:pointer" title="Klik untuk atur API Key" onclick="toggleAI();go('Pengaturan',{pt:'Data'})">Offline</span></div><div><button title="Bersihkan chat" onclick="clearAI()">↺</button><button title="Tutup" onclick="toggleAI()">✕</button></div></div><div id="aiLog" class="ai-log"></div><div class="ai-sug"><button onclick="askAI('Jadwal hari ini')">Jadwal hari ini</button><button onclick="askAI('Siswa alpa 3 kali atau lebih')">Alpa ≥ 3</button><button onclick="askAI('Siapa yang remedial?')">Daftar remedial</button><button onclick="askAI('Jurnal terakhir')">Jurnal terakhir</button></div><form class="ai-in" onsubmit="sendAI(event)"><input id="aiInp" placeholder="Tanya OptimatikAI..."><button class="b" type="submit">Kirim</button></form></div>
 <script>
@@ -122,7 +122,9 @@ var uid=function(){return Math.random().toString(36).slice(2,9)};
 var today=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function seed(){var m=[['Matematika','X','Eksponen dan Logaritma','Sifat pangkat, bentuk akar, definisi logaritma, sifat log: log(ab)=log a+log b.'],['Matematika','X','Fungsi dan Persamaan Kuadrat','Domain-range, akar kuadrat, diskriminan D=b²-4ac, jumlah dan hasil kali akar.'],['Matematika','X','Trigonometri','Perbandingan sin-cos-tan, sudut istimewa, identitas sin²x+cos²x=1.'],['Kimia','X','Struktur Atom dan Tabel Periodik','Proton-neutron-elektron, konfigurasi elektron, golongan dan periode, sifat periodik.'],['Kimia','X','Ikatan Kimia','Ikatan ion, kovalen, logam; kaidah oktet; sifat senyawa.'],['Kimia','X','Stoikiometri','Mol=massa/Mr=partikel/6,02×10²³; pereaksi pembatas; persamaan reaksi setara.'],['Matematika','XII','Limit dan Turunan','Limit fungsi, turunan: (xⁿ)′=n·xⁿ⁻¹, aturan rantai, nilai maksimum-minimum.'],['Matematika','XII','Integral','Integral tak tentu ∫xⁿdx=xⁿ⁺¹/(n+1)+C, integral tentu, luas daerah.'],['Matematika','XII','Peluang dan Statistika','Permutasi, kombinasi, peluang kejadian, distribusi data.'],['Kimia','XII','Sifat Koligatif Larutan','Penurunan tekanan uap, kenaikan titik didih, penurunan titik beku, tekanan osmotik.'],['Kimia','XII','Redoks dan Elektrokimia','Bilangan oksidasi, sel Volta, E°sel=E°katode−E°anode, elektrolisis, hukum Faraday.'],['Kimia','XII','Kimia Unsur dan Benzena','Sifat unsur golongan utama dan transisi; benzena dan turunannya.']];
 return m.map(function(a){return{id:uid(),mapel:a[0],tingkat:a[1],bab:a[2],ringkasan:a[3],link:'',selesai:{}}})}
-function fresh(){return{kelas:[],siswa:[],jadwal:[],absen:{},nilai:{},jurnal:[],materi:seed(),set:{ta:'2026/2027',smt:'Ganjil',kkm:{Matematika:75,Kimia:75},bobot:{tugas:20,uh:30,pts:20,pas:30},url:'',pin:''},ts:0}}
+var SB_KEY='optiteach.sb.v1';
+function loadSB(){try{var r=localStorage.getItem(SB_KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function fresh(){return{kelas:[],siswa:[],jadwal:[],absen:{},nilai:{},jurnal:[],materi:seed(),set:{ta:'2026/2027',smt:'Ganjil',kkm:{Matematika:75,Kimia:75},bobot:{tugas:20,uh:30,pts:20,pas:30},sb:{url:'',key:'',syncId:''},pin:''},ts:0}}
 function load(){try{var r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){}return mem||fresh()}
 var ID={k1:'PEMERINTAH PROVINSI BANTEN',k2:'DINAS PENDIDIKAN DAN KEBUDAYAAN',sek:'SMA NEGERI 6 PANDEGLANG',alamat:'',kontak:'',kota:'Pandeglang',kepsek:'',nipkep:'',guru:'Daud Akbar, M.Pd',nipguru:'',dev:'Daud Akbar, M.Pd',logoProv:'',logo:'',foto:''};
 function ens(){
@@ -132,6 +134,8 @@ function ens(){
   db.set.id=Object.assign({},ID,db.set.id||{});
   db.set.prn=Object.assign({sz:'F4',or:'portrait',mt:20,mb:8,ml:10,mr:10},db.set.prn||{});
   if(db.set.aiKey===undefined)db.set.aiKey='';
+  var savedSB=loadSB();
+  db.set.sb=Object.assign({url:'',key:'',syncId:''},db.set.sb||{},savedSB||{});
   for(var k in db.nilai){
     var map=db.nilai[k]||{};
     for(var s in map){
@@ -141,7 +145,7 @@ function ens(){
     }
   }
 }
-var db=load();ens();var pend=false,tm,toastTm;
+var db=load();ens();var pend=false,syncState='idle',tm,toastTm;
 function toast(msg){var t=el('#toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTm);toastTm=setTimeout(function(){t.style.display='none'},2400)}
 function modal(html){var d=el('#dlg');d.innerHTML='<div class="dlg-box">'+html+'</div>';d.hidden=false}
 function closeDlg(){el('#dlg').hidden=true}
@@ -151,10 +155,31 @@ function askConfirm(msg,onOk){
   el('#dlgOk').onclick=function(){closeDlg();onOk()};
 }
 function sid(k,x){db.set.id[k]=x;save()}
-function save(){db.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=db}pend=!!db.set.url;stat();clearTimeout(tm);tm=setTimeout(push,2500)}
-function stat(){var s=document.getElementById('sy');s.textContent=!db.set.url?'Tersimpan di perangkat':pend?(navigator.onLine?'Mengirim…':'Menunggu sinkron'):'Tersinkron'}
-function push(){if(!db.set.url||!pend||!navigator.onLine)return;fetch(db.set.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(db)}).then(function(){pend=false;stat()}).catch(function(){stat()})}
-addEventListener('online',push);
+function getSB(){var c=(db.set&&db.set.sb)||loadSB()||{};return{url:String(c.url||'').trim().replace(/\/+$/,''),key:String(c.key||'').trim(),syncId:String(c.syncId||'').trim()}}
+function sbReady(c){c=c||getSB();return!!(c.url&&c.key&&c.syncId)}
+function saveSBLocal(c){db.set.sb=c;try{localStorage.setItem(SB_KEY,JSON.stringify(c))}catch(e){}}
+function save(){db.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=db}pend=sbReady();if(pend&&syncState=='err')syncState='idle';stat();clearTimeout(tm);tm=setTimeout(function(){pushSB(false)},2500)}
+function stat(){var s=document.getElementById('sy');if(!s)return;if(!sbReady()){s.textContent='Tersimpan di perangkat';return}if(syncState=='syncing'){s.textContent='Menyinkronkan…';return}if(syncState=='err'){s.textContent='Gagal sinkron';return}s.textContent=pend?(navigator.onLine?'Menunggu kirim…':'Menunggu online'):'Tersinkron Supabase'}
+function pushSB(manual){
+  var c=getSB();
+  if(!sbReady(c)){if(manual)toast('Lengkapi URL, Anon Key, dan Kode Sinkronisasi dulu');return}
+  if(!pend&&!manual)return;
+  if(!navigator.onLine){stat();if(manual)toast('Perangkat sedang offline');return}
+  syncState='syncing';stat();
+  fetch(c.url+'/rest/v1/optiteach_data?on_conflict=sync_id',{
+    method:'POST',
+    headers:{'apikey':c.key,'Authorization':'Bearer '+c.key,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
+    body:JSON.stringify({sync_id:c.syncId,data:db,updated_at:new Date().toISOString()})
+  }).then(function(r){
+    if(!r.ok)return r.text().then(function(t){throw new Error(t||('HTTP '+r.status))});
+    pend=false;syncState='ok';stat();
+    if(manual)toast('Data berhasil disimpan ke Supabase');
+  }).catch(function(e){
+    syncState='err';stat();
+    if(manual)toast('Gagal kirim ke Supabase: '+(e&&e.message||'cek URL/Key/SQL'));
+  });
+}
+addEventListener('online',function(){if(pend)pushSB(false);else pullSB(false)});
 var el=function(s){return document.querySelector(s)};
 var opt=function(a,s){return a.map(function(x){var val=x[0],lab=x[1];return'<option value="'+esc(val)+'"'+(val==s?' selected':'')+'>'+esc(lab)+'</option>'}).join('')};
 var sortKelas=function(L){return L.slice().sort(function(a,b){return String(a.nama||'').localeCompare(String(b.nama||''),'id',{numeric:true,sensitivity:'base'})})};
@@ -295,7 +320,7 @@ if(ctx.pt=='Identitas')body='<div class="card"><h3>Logo &amp; Foto Pengembang</h
 else if(ctx.pt=='Penilaian')body='<div class="card"><h3>KKM</h3><div class="fg"><label class="f">KKM Matematika<input type="number" value="'+s.kkm.Matematika+'" onchange="db.set.kkm.Matematika=+this.value;save()"></label><label class="f">KKM Kimia<input type="number" value="'+s.kkm.Kimia+'" onchange="db.set.kkm.Kimia=+this.value;save()"></label></div></div><div class="card"><h3>Bobot nilai (%)</h3><div class="fg">'+['tugas','uh','pts','pas'].map(function(c){return'<label class="f">'+c.toUpperCase()+'<input type="number" value="'+b[c]+'" onchange="db.set.bobot.'+c+'=+this.value;save();draw()"></label>'}).join('')+'</div><p class="mu">Total bobot: '+(b.tugas+b.uh+b.pts+b.pas)+'%</p></div>';
 else if(ctx.pt=='Kelas dan siswa')body='<div class="card"><h3>Kelas</h3><div class="row"><input id="nk" placeholder="Nama kelas, mis. X-1 atau XII IPA 1"><button class="b" onclick="addK()">Tambah kelas</button></div>'+sortKelas(db.kelas).map(function(k){return'<div class="row" style="margin-top:.6rem"><div style="flex:3"><b>'+esc(k.nama)+'</b> <span class="mu">'+sis(k.id).length+' siswa</span></div><button class="b d" onclick="delK(\''+k.id+'\')">Hapus</button></div>'}).join('')+'</div><div class="card"><h3>Siswa</h3><label class="f">Kelas<select id="sk" onchange="ctx.pk=this.value;draw()">'+kopt(ctx.pk)+'</select></label><br><textarea id="sn" placeholder="Tempel banyak nama sekaligus, satu nama per baris. Boleh format: Nama;NIS"></textarea><br><button class="b" onclick="addS()">Tambahkan ke kelas</button>'+(ctx.pk?sis(ctx.pk).map(function(x){return'<div class="row" style="margin-top:.6rem"><div style="flex:3">'+esc(x.nama)+' <span class="mu">'+esc(x.nis||'')+'</span></div><button class="b g" onclick="moveS(\''+x.id+'\')">Pindah</button><button class="b d" onclick="stS(\''+x.id+'\')">Nonaktif</button></div>'}).join(''):'')+'</div>';
 else if(ctx.pt=='Jadwal'){var D=HARI.slice(1,6),tdy=HARI[new Date().getDay()];if(D.indexOf(ctx.hr)<0)ctx.hr=D.indexOf(tdy)>=0?tdy:'Senin';var j=db.jadwal.filter(function(x){return x.hari==ctx.hr}).sort(function(a,b){return a.mulai.localeCompare(b.mulai)});body='<div class="pills">'+D.map(function(h){var n=db.jadwal.filter(function(x){return x.hari==h}).length;return'<button class="'+(h==ctx.hr?'on':'')+'" onclick="ctx.hr=\''+h+'\';draw()">'+h+(n?'<span>'+n+'</span>':'')+'</button>'}).join('')+'</div><div class="card"><h3>Tambah jadwal hari '+ctx.hr+'</h3>'+(db.kelas.length?'<div class="fg"><label class="f">Mulai<input id="jm" type="time" value="07:00"></label><label class="f">Selesai<input id="js" type="time" value="08:30"></label><label class="f">Mapel<select id="jp" onchange="syncJK()">'+mopt(ctx.jmp||'Matematika')+'</select></label><label class="f">Kelas<select id="jk">'+(kmopt(ctx.jmp||'Matematika')||'<option value="">Belum ada kelas '+mapelTingkat(ctx.jmp||'Matematika')+'</option>')+'</select></label></div><br><button class="b" onclick="addJ()">Tambah jadwal</button>':'<p class="mu">Tambahkan kelas dulu di tab Kelas dan siswa.</p>')+'</div>'+(j.length?j.map(function(x){return'<div class="card row"><div style="flex:3">'+esc(x.mulai)+'–'+esc(x.selesai)+' · <b>'+esc(kn(x.kelas))+'</b> '+chip(x.mapel)+'</div><button class="b d" onclick="del(\'jadwal\',\''+x.id+'\')">Hapus</button></div>'}).join(''):'<div class="card mu">Belum ada jadwal hari '+ctx.hr+'.</div>')}
-else body='<div class="card"><h3>OptimatikAI (Opsional: Gemini API Key)</h3><p class="mu">Tanpa API Key, OptimatikAI otomatis memakai Mode Offline (membaca data jadwal, absen, nilai, dan jurnal). Isi Gemini API Key jika ingin mengaktifkan Mode AI Penuh.</p><div class="row"><input id="ak" type="password" value="'+esc(s.aiKey||'')+'" placeholder="AQ.... atau AIza... (kosongkan = Offline)" onkeydown="if(event.key===\'Enter\'){db.set.aiKey=this.value.trim();save();updAIMode();toast(\'API Key disimpan\')}"><button class="b" onclick="db.set.aiKey=el(\'#ak\').value.trim();save();updAIMode();toast(\'API Key disimpan, OptimatikAI aktif\')">Simpan Key</button></div></div><div class="card"><h3>Cadangan data</h3><div class="row"><button class="b" onclick="bak()">Cadangkan (unduh file)</button><label class="b g" style="text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center">Pulihkan dari file<input type="file" accept=".json" hidden onchange="res(this.files[0])"></label></div></div><div class="card"><h3>Sinkron Google Sheets</h3><p class="mu">Tempel URL Aplikasi web Apps Script (/exec) untuk menyimpan dan menyinkronkan data antarperangkat.</p><div class="row"><input id="su" value="'+esc(s.url)+'" placeholder="https://script.google.com/macros/s/.../exec"><button class="b" onclick="db.set.url=el(\'#su\').value.trim();save();push();toast(\'URL disimpan\')">Simpan URL</button><button class="b g" onclick="pull()">Ambil dari Sheets</button></div></div><div class="card"><h3>Kunci PIN</h3><div class="row"><input id="pn" type="password" inputmode="numeric" placeholder="PIN baru (kosongkan untuk mematikan)" value="'+esc(s.pin)+'"><button class="b" onclick="db.set.pin=el(\'#pn\').value;save();draw();toast(\'PIN disimpan\')">Simpan PIN</button>'+(s.pin?'<button class="b g" onclick="checkLock()">Kunci</button>':'')+'</div></div><p class="mu">Agenda Digital · dikembangkan oleh '+esc(s.id.dev)+'</p>';
+else body='<div class="card"><h3>OptimatikAI (Opsional: Gemini API Key)</h3><p class="mu">Tanpa API Key, OptimatikAI otomatis memakai Mode Offline (membaca data jadwal, absen, nilai, dan jurnal). Isi Gemini API Key jika ingin mengaktifkan Mode AI Penuh.</p><div class="row"><input id="ak" type="password" value="'+esc(s.aiKey||'')+'" placeholder="AQ.... atau AIza... (kosongkan = Offline)" onkeydown="if(event.key===\'Enter\'){db.set.aiKey=this.value.trim();save();updAIMode();toast(\'API Key disimpan\')}"><button class="b" onclick="db.set.aiKey=el(\'#ak\').value.trim();save();updAIMode();toast(\'API Key disimpan, OptimatikAI aktif\')">Simpan Key</button></div></div><div class="card"><h3>Cadangan data</h3><div class="row"><button class="b" onclick="bak()">Cadangkan (unduh file)</button><label class="b g" style="text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center">Pulihkan dari file<input type="file" accept=".json" hidden onchange="res(this.files[0])"></label></div></div><div class="card"><h3>Sinkronisasi Supabase (Lintas Perangkat)</h3><p class="mu">Hubungkan OPTITEACH ke project Supabase Anda agar data tersimpan di cloud dan bisa dibuka dari HP maupun laptop kapan saja. Gunakan <b>Kode Sinkronisasi</b> yang sama di semua perangkat.</p><div class="fg" style="margin-bottom:.75rem"><label class="f">Project URL Supabase<input id="sbUrl" value="'+esc((s.sb&&s.sb.url)||'')+'" placeholder="https://xxxx.supabase.co"></label><label class="f">Anon Key Supabase<input id="sbKey" type="password" value="'+esc((s.sb&&s.sb.key)||'')+'" placeholder="eyJhbGciOi... / sb_publishable_..."></label><label class="f">Kode Sinkronisasi (Sync ID)<input id="sbId" value="'+esc((s.sb&&s.sb.syncId)||'')+'" placeholder="mis. daud-sman6"></label></div><div class="row"><button class="b" onclick="connectSB()">Simpan &amp; Hubungkan</button><button class="b g" onclick="pushSB(true)">Kirim ke Supabase</button><button class="b g" onclick="pullSB(true)">Ambil dari Supabase</button><button class="b g" onclick="copySBSQL()">Salin SQL Tabel</button></div><details style="margin-top:.75rem;font-size:.82rem"><summary style="cursor:pointer;color:var(--pr);font-weight:700">Lihat SQL Setup Supabase (jalankan 1x di SQL Editor)</summary><pre style="background:#F1F5F9;padding:.7rem;border-radius:8px;overflow:auto;font-size:.76rem;margin-top:.5rem">create table if not exists public.optiteach_data (\n  sync_id text primary key,\n  data jsonb not null,\n  updated_at timestamptz not null default now()\n);\nalter table public.optiteach_data enable row level security;\ncreate policy "Allow sync_id access" on public.optiteach_data\n  for all to anon using (true) with check (true);</pre></details></div><div class="card"><h3>Kunci PIN</h3><div class="row"><input id="pn" type="password" inputmode="numeric" placeholder="PIN baru (kosongkan untuk mematikan)" value="'+esc(s.pin)+'"><button class="b" onclick="db.set.pin=el(\'#pn\').value;save();draw();toast(\'PIN disimpan\')">Simpan PIN</button>'+(s.pin?'<button class="b g" onclick="checkLock()">Kunci</button>':'')+'</div></div><p class="mu">OPTITEACH · dikembangkan oleh '+esc(s.id.dev)+'</p>';
 return'<h1>Pengaturan</h1><div class="pills">'+T.map(function(t){return'<button class="'+(t==ctx.pt?'on':'')+'" onclick="ctx.pt=\''+t+'\';draw()">'+t+'</button>'}).join('')+'</div>'+body}
 };
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -379,11 +404,82 @@ function res(f){
   };
   r.readAsText(f);
 }
-function pull(){
-  var u=el('#su')?el('#su').value.trim():db.set.url;
-  if(!u){toast('Isi URL Apps Script dulu');return}
-  db.set.url=u;
-  fetch(u).then(function(r){return r.json()}).then(function(d){if(d&&Array.isArray(d.kelas)){db=d;ens();if(!db.set.url)db.set.url=u;try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=db}pend=false;draw();toast('Data diambil dari Sheets')}else toast('Belum ada data di Sheets')}).catch(function(){toast('Gagal mengambil dari Sheets')});
+var SB_SQL='create table if not exists public.optiteach_data (\n  sync_id text primary key,\n  data jsonb not null,\n  updated_at timestamptz not null default now()\n);\nalter table public.optiteach_data enable row level security;\ncreate policy "Allow sync_id access" on public.optiteach_data\n  for all to anon using (true) with check (true);';
+function copySBSQL(){
+  var ok=function(){toast('SQL disalin! Tempel di SQL Editor Supabase')};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SB_SQL).then(ok).catch(function(){fallbackCopy(SB_SQL,ok)})}
+  else fallbackCopy(SB_SQL,ok);
+}
+function fallbackCopy(txt,cb){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cb()}catch(e){toast('Salin manual dari kotak Lihat SQL')}document.body.removeChild(ta)}
+function readSBForm(){
+  var u=el('#sbUrl')?el('#sbUrl').value.trim().replace(/\/+$/,''):'';
+  var k=el('#sbKey')?el('#sbKey').value.trim():'';
+  var id=el('#sbId')?el('#sbId').value.trim():'';
+  return{url:u,key:k,syncId:id};
+}
+function connectSB(){
+  var c=el('#sbUrl')?readSBForm():getSB();
+  if(!sbReady(c)){toast('Isi Project URL, Anon Key, dan Kode Sinkronisasi');return}
+  saveSBLocal(c);
+  try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=db}
+  if(!navigator.onLine){pend=true;stat();toast('Pengaturan disimpan (menunggu koneksi internet)');return}
+  syncState='syncing';stat();
+  fetch(c.url+'/rest/v1/optiteach_data?sync_id=eq.'+encodeURIComponent(c.syncId)+'&select=data,updated_at',{
+    headers:{'apikey':c.key,'Authorization':'Bearer '+c.key}
+  }).then(function(r){
+    if(!r.ok)return r.text().then(function(t){throw new Error(t||('HTTP '+r.status))});
+    return r.json();
+  }).then(function(rows){
+    if(Array.isArray(rows)&&rows.length&&rows[0].data&&Array.isArray(rows[0].data.kelas)){
+      var d=rows[0].data;
+      var hasLocal=db.kelas.length||db.jurnal.length||Object.keys(db.absen||{}).length||Object.keys(db.nilai||{}).length;
+      if(!hasLocal||(d.ts||0)>(db.ts||0)){
+        db=d;ens();saveSBLocal(c);
+        try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=db}
+        pend=false;syncState='ok';stat();draw();
+        toast('Terhubung! Data diambil dari Supabase');
+        return;
+      }
+    }
+    pend=true;pushSB(true);
+  }).catch(function(e){
+    syncState='err';stat();
+    toast('Gagal terhubung ke Supabase: '+(e&&e.message||'periksa URL, Key, atau tabel SQL'));
+  });
+}
+function pullSB(manual){
+  var c=el('#sbUrl')?readSBForm():getSB();
+  if(!sbReady(c)){if(manual)toast('Isi Project URL, Anon Key, dan Kode Sinkronisasi dulu');return}
+  if(el('#sbUrl'))saveSBLocal(c);
+  if(!navigator.onLine){if(manual)toast('Perangkat sedang offline');return}
+  syncState='syncing';stat();
+  fetch(c.url+'/rest/v1/optiteach_data?sync_id=eq.'+encodeURIComponent(c.syncId)+'&select=data,updated_at',{
+    headers:{'apikey':c.key,'Authorization':'Bearer '+c.key}
+  }).then(function(r){
+    if(!r.ok)return r.text().then(function(t){throw new Error(t||('HTTP '+r.status))});
+    return r.json();
+  }).then(function(rows){
+    if(!Array.isArray(rows)||!rows.length||!rows[0].data||!Array.isArray(rows[0].data.kelas)){
+      syncState='ok';stat();
+      if(manual)toast('Belum ada data di Supabase untuk Kode Sinkronisasi ini');
+      else if(db.kelas.length||db.jurnal.length){pend=true;pushSB(false)}
+      return;
+    }
+    var d=rows[0].data;
+    if(manual||(d.ts||0)>(db.ts||0)){
+      db=d;ens();saveSBLocal(c);
+      try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=db}
+      pend=false;syncState='ok';stat();draw();
+      toast(manual?'Data diambil dari Supabase':'Data terbaru disinkronkan dari Supabase');
+    }else if((db.ts||0)>(d.ts||0)){
+      pend=true;pushSB(false);
+    }else{
+      pend=false;syncState='ok';stat();
+    }
+  }).catch(function(e){
+    syncState='err';stat();
+    if(manual)toast('Gagal ambil dari Supabase: '+(e&&e.message||'cek koneksi/SQL'));
+  });
 }
 function delAbsenKey(k){askConfirm('Hapus absensi '+k.replace(/\|/g,' · ')+'?',function(){delete db.absen[k];save();draw();toast('Absensi dihapus')})}
 function delAbsenKelas(kid){askConfirm('Hapus SEMUA absensi kelas '+kn(kid)+'?',function(){for(var k in db.absen){if(k.split('|')[1]==kid)delete db.absen[k]}save();draw();toast('Semua absensi kelas dihapus')})}
@@ -467,4 +563,5 @@ function checkLock(){
   el('#lpin').onkeydown=function(e){if(e.key==='Enter')open()};
 }
 checkLock();
+if(sbReady()&&navigator.onLine){stat();pullSB(false);}else{stat();}
 </script></body></html>
