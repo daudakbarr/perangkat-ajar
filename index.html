@@ -122,9 +122,9 @@ var uid=function(){return Math.random().toString(36).slice(2,9)};
 var today=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function seed(){var m=[['Matematika','X','Eksponen dan Logaritma','Sifat pangkat, bentuk akar, definisi logaritma, sifat log: log(ab)=log a+log b.'],['Matematika','X','Fungsi dan Persamaan Kuadrat','Domain-range, akar kuadrat, diskriminan D=b²-4ac, jumlah dan hasil kali akar.'],['Matematika','X','Trigonometri','Perbandingan sin-cos-tan, sudut istimewa, identitas sin²x+cos²x=1.'],['Kimia','X','Struktur Atom dan Tabel Periodik','Proton-neutron-elektron, konfigurasi elektron, golongan dan periode, sifat periodik.'],['Kimia','X','Ikatan Kimia','Ikatan ion, kovalen, logam; kaidah oktet; sifat senyawa.'],['Kimia','X','Stoikiometri','Mol=massa/Mr=partikel/6,02×10²³; pereaksi pembatas; persamaan reaksi setara.'],['Matematika','XII','Limit dan Turunan','Limit fungsi, turunan: (xⁿ)′=n·xⁿ⁻¹, aturan rantai, nilai maksimum-minimum.'],['Matematika','XII','Integral','Integral tak tentu ∫xⁿdx=xⁿ⁺¹/(n+1)+C, integral tentu, luas daerah.'],['Matematika','XII','Peluang dan Statistika','Permutasi, kombinasi, peluang kejadian, distribusi data.'],['Kimia','XII','Sifat Koligatif Larutan','Penurunan tekanan uap, kenaikan titik didih, penurunan titik beku, tekanan osmotik.'],['Kimia','XII','Redoks dan Elektrokimia','Bilangan oksidasi, sel Volta, E°sel=E°katode−E°anode, elektrolisis, hukum Faraday.'],['Kimia','XII','Kimia Unsur dan Benzena','Sifat unsur golongan utama dan transisi; benzena dan turunannya.']];
 return m.map(function(a){return{id:uid(),mapel:a[0],tingkat:a[1],bab:a[2],ringkasan:a[3],link:'',selesai:{}}})}
-var SB_KEY='optiteach.sb.v1';
+var SB_KEY='optiteach.sb.v1',SB_DEF={url:'https://nuiorhdxqxwhjmkhvmmj.supabase.co',key:'sb_publishable_gmRxerQLFsNtON0J_U9qgw_J7hdRb9f',syncId:'daud-sman6'};
 function loadSB(){try{var r=localStorage.getItem(SB_KEY);if(r)return JSON.parse(r)}catch(e){}return null}
-function fresh(){return{kelas:[],siswa:[],jadwal:[],absen:{},nilai:{},jurnal:[],materi:seed(),set:{ta:'2026/2027',smt:'Ganjil',kkm:{Matematika:75,Kimia:75},bobot:{tugas:20,uh:30,pts:20,pas:30},sb:{url:'',key:'',syncId:''},pin:''},ts:0}}
+function fresh(){return{kelas:[],siswa:[],jadwal:[],absen:{},nilai:{},jurnal:[],materi:seed(),set:{ta:'2026/2027',smt:'Ganjil',kkm:{Matematika:75,Kimia:75},bobot:{tugas:20,uh:30,pts:20,pas:30},sb:Object.assign({},SB_DEF),pin:''},ts:0}}
 function load(){try{var r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){}return mem||fresh()}
 var ID={k1:'PEMERINTAH PROVINSI BANTEN',k2:'DINAS PENDIDIKAN DAN KEBUDAYAAN',sek:'SMA NEGERI 6 PANDEGLANG',alamat:'',kontak:'',kota:'Pandeglang',kepsek:'',nipkep:'',guru:'Daud Akbar, M.Pd',nipguru:'',dev:'Daud Akbar, M.Pd',logoProv:'',logo:'',foto:''};
 function ens(){
@@ -134,8 +134,8 @@ function ens(){
   db.set.id=Object.assign({},ID,db.set.id||{});
   db.set.prn=Object.assign({sz:'F4',or:'portrait',mt:20,mb:8,ml:10,mr:10},db.set.prn||{});
   if(db.set.aiKey===undefined)db.set.aiKey='';
-  var savedSB=loadSB();
-  db.set.sb=Object.assign({url:'',key:'',syncId:''},db.set.sb||{},savedSB||{});
+  var savedSB=loadSB()||{},curSB=db.set.sb||{};
+  db.set.sb={url:savedSB.url||curSB.url||SB_DEF.url,key:savedSB.key||curSB.key||SB_DEF.key,syncId:savedSB.syncId||curSB.syncId||SB_DEF.syncId};
   for(var k in db.nilai){
     var map=db.nilai[k]||{};
     for(var s in map){
@@ -155,7 +155,8 @@ function askConfirm(msg,onOk){
   el('#dlgOk').onclick=function(){closeDlg();onOk()};
 }
 function sid(k,x){db.set.id[k]=x;save()}
-function getSB(){var c=(db.set&&db.set.sb)||loadSB()||{};return{url:String(c.url||'').trim().replace(/\/+$/,''),key:String(c.key||'').trim(),syncId:String(c.syncId||'').trim()}}
+function cleanSBUrl(u){return String(u||'').trim().replace(/\/rest\/v1\/?$/i,'').replace(/\/+$/,'')}
+function getSB(){var c=(db.set&&db.set.sb)||loadSB()||SB_DEF;return{url:cleanSBUrl(c.url||SB_DEF.url),key:String(c.key||SB_DEF.key||'').trim(),syncId:String(c.syncId||SB_DEF.syncId||'').trim()}}
 function sbReady(c){c=c||getSB();return!!(c.url&&c.key&&c.syncId)}
 function saveSBLocal(c){db.set.sb=c;try{localStorage.setItem(SB_KEY,JSON.stringify(c))}catch(e){}}
 function save(){db.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=db}pend=sbReady();if(pend&&syncState=='err')syncState='idle';stat();clearTimeout(tm);tm=setTimeout(function(){pushSB(false)},2500)}
@@ -412,7 +413,7 @@ function copySBSQL(){
 }
 function fallbackCopy(txt,cb){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cb()}catch(e){toast('Salin manual dari kotak Lihat SQL')}document.body.removeChild(ta)}
 function readSBForm(){
-  var u=el('#sbUrl')?el('#sbUrl').value.trim().replace(/\/+$/,''):'';
+  var u=el('#sbUrl')?cleanSBUrl(el('#sbUrl').value):'';
   var k=el('#sbKey')?el('#sbKey').value.trim():'';
   var id=el('#sbId')?el('#sbId').value.trim():'';
   return{url:u,key:k,syncId:id};
@@ -462,7 +463,7 @@ function pullSB(manual){
     if(!Array.isArray(rows)||!rows.length||!rows[0].data||!Array.isArray(rows[0].data.kelas)){
       syncState='ok';stat();
       if(manual)toast('Belum ada data di Supabase untuk Kode Sinkronisasi ini');
-      else if(db.kelas.length||db.jurnal.length){pend=true;pushSB(false)}
+      else if(db.kelas.length||db.siswa.length||db.jadwal.length||db.jurnal.length||Object.keys(db.absen||{}).length||Object.keys(db.nilai||{}).length){pend=true;pushSB(false)}
       return;
     }
     var d=rows[0].data;
